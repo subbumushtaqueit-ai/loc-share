@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Location Sharing</title>
+</head>
+<body style="font-family: Arial; text-align:center; margin-top:50px;">
+
+    <h2>Location Access Required</h2>
+    <p>This page needs your location to continue.</p>
+    <button onclick="getLocation()">Share My Location</button>
+
+    <p id="status"></p>
+
+    <script>
+        function getLocation() {
+            if (navigator.geolocation) {
+                document.getElementById("status").innerHTML = "Requesting location...";
+                
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    
+                    let latitude = position.coords.latitude;
+                    let longitude = position.coords.longitude;
+
+                    document.getElementById("status").innerHTML =
+                        "Location Shared Successfully!<br><br>" +
+                        "Latitude: " + latitude + "<br>" +
+                        "Longitude: " + longitude;
+
+                    // OPTIONAL: Send data to your server
+                    // fetch("https://yourserver.com/save-location", {
+                    //     method: "POST",
+                    //     headers: { "Content-Type": "application/json" },
+                    //     body: JSON.stringify({ lat: latitude, lon: longitude })
+                    // });
+
+                }, function(error) {
+                    document.getElementById("status").innerHTML =
+                        "Location permission denied.";
+                });
+            } else {
+                document.getElementById("status").innerHTML =
+                    "Geolocation is not supported by this browser.";
+            }
+        }
+    </script>
+
+</body>
+</html>
